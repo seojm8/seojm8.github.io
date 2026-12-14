@@ -112,22 +112,33 @@
     }
 
     .chips {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      max-width: 468px;
       gap: 10px;
       margin-top: 22px;
     }
 
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: #513b2c;
       font-size: 0.95rem;
       font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
     }
 
     .topnav {
@@ -231,9 +242,18 @@
       .wrap { padding: 20px 14px 56px; }
     }
 
+    @media (max-width: 480px) {
+      .chips, .chip-group { gap: 8px; }
+      .chip { padding-inline: 4px; font-size: 0.875rem; }
+    }
+
     @media (max-width: 420px) {
       .meta { grid-template-columns: 1fr; gap: 0; }
       .meta dd + dt { margin-top: 10px; }
+    }
+
+    @media (max-width: 360px) {
+      .chip { padding-inline: 2px; font-size: 0.8125rem; }
     }
   </style>
 </head>
@@ -250,10 +270,14 @@
             polytopes and character varieties of reflection groups. My advisor is Prof. Suhyoung Choi.
           </p>
           <div class="chips">
-            <a class="chip" href="mailto:seojm8@kaist.ac.kr">seojm8@kaist.ac.kr</a>
-            <a class="chip" href="https://mathsci.kaist.ac.kr/~manifold/" target="_blank" rel="noopener noreferrer">Geometric Structures Lab</a>
-            <a class="chip" href="https://mathsci.kaist.ac.kr/home/en/" target="_blank" rel="noopener noreferrer">KAIST Mathematical Sciences</a>
-            <a class="chip" href="https://scholar.google.com/citations?user=6CWijJYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <div class="chip-group" role="group" aria-label="Personal links">
+              <a class="chip" href="mailto:seojm8@kaist.ac.kr">seojm8@kaist.ac.kr</a>
+              <a class="chip" href="https://scholar.google.com/citations?user=6CWijJYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            </div>
+            <div class="chip-group" role="group" aria-label="Institutional links">
+              <a class="chip" href="https://mathsci.kaist.ac.kr/~manifold/" target="_blank" rel="noopener noreferrer">Geometric Structures Lab</a>
+              <a class="chip" href="https://mathsci.kaist.ac.kr/home/en/" target="_blank" rel="noopener noreferrer">KAIST Mathematical Sciences</a>
+            </div>
           </div>
         </div>
         <img
