@@ -185,6 +185,7 @@
     .math, .paper-links, .status { white-space: nowrap; }
     .paper-links::before { content: "· "; }
     .talks [lang="ko"] { word-break: keep-all; }
+    .talks .item-meta, .item-title { text-wrap: balance; }
     .timeline li + li { margin-top: 0; }
     .timeline li:last-child { padding-bottom: 0; }
 
@@ -195,6 +196,8 @@
     }
 
     .talks time {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
       color: var(--muted);
       font-size: 0.95rem;
       font-weight: 600;
@@ -214,7 +217,7 @@
       .talks li, .grid { grid-template-columns: 1fr; }
       .talks [lang="ko"], .paper-links { display: block; }
       .paper-links::before { content: none; }
-      h2, .item-title, .item-meta { text-wrap: balance; }
+      h2, .item-meta { text-wrap: balance; }
       h2 { line-height: 1.3; }
       .hero { padding: 28px 22px; }
       .hero-layout { grid-template-columns: 1fr; gap: 24px; }
